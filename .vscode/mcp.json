@@ -1,0 +1,124 @@
+{
+  // ══════════════════════════════════════════════════════════════
+  //  PLAYWRIGHT MCP — CONFIGURACIÓN MULTI-PERFIL
+  //
+  //  Cada entrada en "servers" es un perfil independiente del
+  //  servidor MCP de Playwright. GitHub Copilot (modo agente)
+  //  puede usar cualquiera de ellos dependiendo de la tarea.
+  //
+  //  CÓMO ACTIVAR: abrir GitHub Copilot › Agent Mode › seleccionar
+  //  el servidor desde el panel de herramientas MCP.
+  // ══════════════════════════════════════════════════════════════
+  "servers": {
+
+    // ──────────────────────────────────────────────────────────
+    // 1. CHROMIUM HEADED (modo visible)
+    //    Úsalo cuando: quieras VER el navegador mientras el agente
+    //    trabaja. Ideal para depurar o demostrar.
+    // ──────────────────────────────────────────────────────────
+    "playwright": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./node_modules/@playwright/mcp/cli.js", "--browser", "chromium", "--viewport-size", "1280,900"]
+    },
+
+    // ──────────────────────────────────────────────────────────
+    // 2. CHROMIUM HEADLESS (modo rápido)
+    //    Úsalo cuando: sea un agente de CI/CD o no necesites ver
+    //    el navegador. Más rápido y liviano.
+    // ──────────────────────────────────────────────────────────
+    "playwright-headless": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./node_modules/@playwright/mcp/cli.js",
+        "--browser", "chromium",
+        "--headless",
+        "--viewport-size", "1920,1080"
+      ]
+    },
+
+    // ──────────────────────────────────────────────────────────
+    // 3. FIREFOX
+    //    Úsalo cuando: necesites verificar compatibilidad cross-
+    //    browser o probar APIs específicas de Firefox.
+    // ──────────────────────────────────────────────────────────
+    "playwright-firefox": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./node_modules/@playwright/mcp/cli.js",
+        "--browser", "firefox",
+        "--headless"
+      ]
+    },
+
+    // ──────────────────────────────────────────────────────────
+    // 4. MOBILE — iPhone 13 Pro
+    //    Úsalo cuando: necesites inspeccionar cómo se ve/comporta
+    //    una app en móvil: viewport, táctil, user-agent.
+    // ──────────────────────────────────────────────────────────
+    "playwright-mobile": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./node_modules/@playwright/mcp/cli.js",
+        "--device", "iPhone 13 Pro",
+        "--headless"
+      ]
+    },
+
+    // ──────────────────────────────────────────────────────────
+    // 5. SESIÓN AUTENTICADA
+    //    Úsalo cuando: necesites operar en páginas que requieren
+    //    login. El archivo storageState.json se genera con:
+    //      .\scripts\New-AuthState.ps1
+    //
+    //    Contiene cookies y localStorage del usuario ya logueado.
+    //    El agente empieza en sesión autenticada sin hacer login.
+    // ──────────────────────────────────────────────────────────
+    "playwright-auth": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./node_modules/@playwright/mcp/cli.js",
+        "--browser", "chromium",
+        "--storage-state", ".auth/storageState.json",
+        "--viewport-size", "1280,900"
+      ]
+    },
+
+    // ──────────────────────────────────────────────────────────
+    // 6. SCREENSHOT-ONLY (modo visual con capturas)
+    //    Capabilities limitadas a snapshot + screenshot.
+    //    Úsalo cuando: solo quieras que el agente OBSERVE
+    //    y documente páginas sin interactuar.
+    //    El AI usa visión (screenshots) en lugar del árbol ARIA.
+    // ──────────────────────────────────────────────────────────
+    "playwright-screenshot": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./node_modules/@playwright/mcp/cli.js",
+        "--browser", "chromium",
+        "--headless",
+        "--caps", "screenshot,pdf",
+        "--viewport-size", "1440,900"
+      ]
+    },
+
+    // ──────────────────────────────────────────────────────────
+    // 7. WEBKIT / SAFARI
+    //    Úsalo cuando: necesites simular Safari/iOS WebKit.
+    // ──────────────────────────────────────────────────────────
+    "playwright-webkit": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./node_modules/@playwright/mcp/cli.js",
+        "--browser", "webkit",
+        "--headless"
+      ]
+    }
+  }
+}

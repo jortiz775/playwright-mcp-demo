@@ -1,0 +1,46 @@
+# ─── .NET build outputs ───────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+
+# ─── NuGet ────────────────────────────────────────────────────
+*.nupkg
+packages/
+*.lock.json
+!package-lock.json
+
+# ─── Test results ─────────────────────────────────────────────
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# ─── Playwright artifacts ─────────────────────────────────────
+screenshots/
+videos/
+traces/
+playwright-report/
+test-results/
+
+# ─── Auth state (contains session cookies — never commit) ─────
+.auth/
+storageState.json
+
+# ─── Playwright MCP session logs ──────────────────────────────
+.playwright-mcp/
+
+# ─── Node / MCP server ────────────────────────────────────────
+node_modules/
+
+# ─── Reports generated at runtime ─────────────────────────────
+TEST-REPORT.html
+TEST-REPORT.md
+
+# ─── OS / editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
